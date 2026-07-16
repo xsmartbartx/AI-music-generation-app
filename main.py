@@ -86,3 +86,16 @@ class LocalMusicGenerator:
                   (title, "AI Generated", genre, mood, bpm, key, lyrics, filepath))
         self.conn.commit()
         return filepath
+    
+    def batch_generate(self, prompt, count=5, genre="pop", mood="happy"):
+        """Generate multiple versions of a track."""
+        results = []
+        for i in range(count):
+            seed = random.randint(0, 10000)
+            vocals = self.generate_vocals(prompt, genre, mood)
+            instrumental = self.generate_instrumental(genre, mood)
+            combined = self.combine_tracks(vocals, instrumental)
+            title = f"{prompt[:20]}_v{i+1}"
+            filepath = self.save_track(combined, title, genre, mood, 120, "C", prompt)
+            results.append(filepath)
+        return results

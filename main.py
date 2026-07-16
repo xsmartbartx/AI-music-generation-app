@@ -99,3 +99,10 @@ class LocalMusicGenerator:
             filepath = self.save_track(combined, title, genre, mood, 120, "C", prompt)
             results.append(filepath)
         return results
+    
+    def generate_album_art(self, genre, mood, output_path="album_art.png"):
+        """Generate album cover using Stable Diffusion."""
+        prompt = f"Album cover art for {genre} music, {mood} style, high quality, detailed, 4k"
+        image = self.stable_diffusion(prompt, num_inference_steps=50)
+        image[0].save(output_path)
+        return output_path

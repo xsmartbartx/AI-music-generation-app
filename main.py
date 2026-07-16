@@ -73,3 +73,16 @@ class LocalMusicGenerator:
         """Combine vocal and instrumental tracks."""
         # Implementation using pydub would go here
         return combined_audio   
+    
+    def save_track(self, audio_data, title, genre, mood, bpm, key, lyrics):
+        """Save generated track to library."""
+        filename = f"{title.replace(' ', '_')}.wav"
+        filepath = f"music_library/{filename}"
+        write(filepath, 24000, audio_data)
+        
+        c = self.conn.cursor()
+        c.execute('''INSERT INTO tracks (title, artist, genre, mood, bpm, key, lyrics, file_path)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)''',
+                  (title, "AI Generated", genre, mood, bpm, key, lyrics, filepath))
+        self.conn.commit()
+        return filepath

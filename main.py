@@ -130,3 +130,9 @@ class LocalMusicGenerator:
         c.execute('''INSERT INTO playlists (name, tracks) VALUES (?, ?)''',
                   (name, json.dumps(track_ids)))
         self.conn.commit()
+
+    def get_all_tracks(self):
+        """Retrieve all tracks from database."""
+        c = self.conn.cursor()
+        c.execute('''SELECT * FROM tracks''')
+        return c.fetchall()

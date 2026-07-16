@@ -136,3 +136,31 @@ class LocalMusicGenerator:
         c = self.conn.cursor()
         c.execute('''SELECT * FROM tracks''')
         return c.fetchall()
+    
+# Streamlit UI
+def main_ui():
+    st.set_page_config(layout="wide")
+    st.title("Local AI Music Generator")
+    
+    # Initialize generator
+    generator = LocalMusicGenerator()
+    
+    # Track generation tab
+    st.header("Generate New Track")
+    with st.form("track_form"):
+        col1, col2 = st.columns(2)
+        with col1:
+            lyrics = st.text_area("Enter lyrics:", "The neon lights are fading in the rain")
+            genre = st.selectbox("Genre", ["Pop", "Rock", "Hip-Hop", "Electronic", "Jazz"])
+            mood = st.selectbox("Mood", ["Happy", "Sad", "Energetic", "Calm", "Romantic"])
+        with col2:
+            bpm = st.slider("BPM", 60, 200, 120)
+            key = st.selectbox("Key", ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"])
+            batch_count = st.slider("Batch generate", 1, 10, 1)
+        
+        if st.form_submit_button("Generate Track"):
+            with st.spinner("Generating AI music..."):
+                tracks = generator.batch_generate(lyrics, batch_count, genre, mood)
+                st.success(f"Successfully generated {len(tracks)} tracks!")
+                for track in tracks:
+                    st.audio(track, format="audio/wav")

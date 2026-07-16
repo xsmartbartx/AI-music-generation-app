@@ -28,3 +28,26 @@ class LocalMusicGenerator:
         except ImportError as e:
             print(f"Missing dependency: {e}. Please install it with pip.")
             raise
+
+    def setup_database(self):
+        """Initialize SQLite database for track management."""
+        self.conn = sqlite3.connect('music_library.db')
+        c = self.conn.cursor()
+        c.execute('''CREATE TABLE IF NOT EXISTS tracks (
+                     id INTEGER PRIMARY KEY,
+                     title TEXT,
+                     artist TEXT,
+                     genre TEXT,
+                     mood TEXT,
+                     bpm REAL,
+                     key TEXT,
+                     lyrics TEXT,
+                     file_path TEXT,
+                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                 )''')
+        c.execute('''CREATE TABLE IF NOT EXISTS playlists (
+                     id INTEGER PRIMARY KEY,
+                     name TEXT,
+                     tracks TEXT  -- JSON array of track IDs
+                 )''')
+        self.conn.commit()    

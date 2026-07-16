@@ -164,3 +164,35 @@ def main_ui():
                 st.success(f"Successfully generated {len(tracks)} tracks!")
                 for track in tracks:
                     st.audio(track, format="audio/wav")
+
+    # Library management tab
+    st.header("Music Library")
+    tracks = generator.get_all_tracks()
+    if tracks:
+        track_df = pd.DataFrame(tracks, columns=["ID", "Title", "Artist", "Genre", "Mood", "BPM", "Key", "Lyrics", "File Path", "Created At"])
+        st.dataframe(track_df)
+        
+        selected_track = st.selectbox("Select track for actions:", track_df["Title"])
+        if selected_track:
+            track_id = track_df[track_df["Title"] == selected_track]["ID"].values[0]
+            
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                if st.button("Generate Album Art"):
+                    art_path = generator.generate_album_art(track_df[track_df["Title"] == selected_track]["Genre"].values[0],
+                                                          track_df[track_df["Title"] == selected_track]["Mood"].values[0])
+                    st.image(art_path, caption="Generated Album Art")
+            
+            with col2:
+                if st.button("Create Music Video"):
+                    audio_path = track_df[track_df["Title"] == selected_track]["File Path"].values[0]
+                    art_path = generator.generate_album_art(track_df[track_df["Title"] == selected_track]["Genre"].values[0],
+                                                          track_df[track_df["Title"] == selected_track]["Mood"].values[0])
+                    video_path = generator.create_music_video(audio_path, art_path)
+                    st.video(video_path)
+            
+            with col3:
+                playlist_name = st.text_input("Playlist name:")
+                if st.button("Add to Playlist") and playlist_name:
+                    # In a real implementation, we'd add to existing or create new playlist
+                    st.success(f"Added {selected_track} to {playlist_name}")

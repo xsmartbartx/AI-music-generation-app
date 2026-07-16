@@ -50,4 +50,9 @@ class LocalMusicGenerator:
                      name TEXT,
                      tracks TEXT  -- JSON array of track IDs
                  )''')
-        self.conn.commit()    
+        self.conn.commit()
+
+    def generate_vocals(self, lyrics, style="pop", emotion="neutral"):
+        """Generate vocals using Bark model."""
+        preload_models()
+        return generate_audio(f"{lyrics} | style: {style} | emotion: {emotion}")    

@@ -14,3 +14,9 @@ from scipy.io.wavfile import write
 import ffmpeg
 import sqlite3
 import tempfile
+
+class LocalMusicGenerator:
+    def __init__(self):
+        self.setup_environment()
+        self.setup_database()
+        self.stable_diffusion = pipeline("text-to-image", gpu=0)

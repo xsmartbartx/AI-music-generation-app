@@ -106,3 +106,20 @@ class LocalMusicGenerator:
         image = self.stable_diffusion(prompt, num_inference_steps=50)
         image[0].save(output_path)
         return output_path
+    
+    def create_music_video(self, audio_path, image_path, output_path="music_video.mp4"):
+        """Create simple music video with static image."""
+        subprocess.call([
+            'ffmpeg',
+            '-loop', '1',
+            '-i', image_path,
+            '-i', audio_path,
+            '-c:v', 'libx264',
+            '-tune', 'stillimage',
+            '-c:a', 'aac',
+            '-b:a', '192k',
+            '-vf', 'scale=1280:720:force_original_aspect_ratio=decrease',
+            '-shortest',
+            output_path
+        ])
+        return output_path

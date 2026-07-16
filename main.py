@@ -67,4 +67,9 @@ class LocalMusicGenerator:
         return ald.generate(
             prompt=f"{genre} {mood} instrumental music",
             length_in_seconds=duration_seconds
-        )   
+        )
+
+    def combine_tracks(self, vocals, instrumental):
+        """Combine vocal and instrumental tracks."""
+        # Implementation using pydub would go here
+        return combined_audio   

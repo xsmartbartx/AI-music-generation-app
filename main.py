@@ -55,4 +55,16 @@ class LocalMusicGenerator:
     def generate_vocals(self, lyrics, style="pop", emotion="neutral"):
         """Generate vocals using Bark model."""
         preload_models()
-        return generate_audio(f"{lyrics} | style: {style} | emotion: {emotion}")    
+        return generate_audio(f"{lyrics} | style: {style} | emotion: {emotion}") 
+
+    def generate_instrumental(self, genre, mood, duration_seconds=180):
+        """Generate instrumental track using AudioLDM."""
+        ald = AudioLDM(
+            model="audioLDM-v0-inference",
+            unet="audioLDM-v0-unet",
+            text_encoder="audioLDM-v0-text-encoder"
+        )
+        return ald.generate(
+            prompt=f"{genre} {mood} instrumental music",
+            length_in_seconds=duration_seconds
+        )   

@@ -196,3 +196,11 @@ def main_ui():
                 if st.button("Add to Playlist") and playlist_name:
                     # In a real implementation, we'd add to existing or create new playlist
                     st.success(f"Added {selected_track} to {playlist_name}")
+
+    # Playlist management tab
+    st.header("Playlists")
+    # Playlist management implementation would go here
+
+if __name__ == "__main__":
+    # Run the Streamlit app
+    main_ui()

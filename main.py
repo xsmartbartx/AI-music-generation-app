@@ -20,3 +20,11 @@ class LocalMusicGenerator:
         self.setup_environment()
         self.setup_database()
         self.stable_diffusion = pipeline("text-to-image", gpu=0)
+
+    def setup_environment(self):
+        """Ensure all dependencies are installed."""
+        try:
+            import bark, audioldm, streamlit, torch, transformers, scipy, ffmpeg-python, PIL
+        except ImportError as e:
+            print(f"Missing dependency: {e}. Please install it with pip.")
+            raise

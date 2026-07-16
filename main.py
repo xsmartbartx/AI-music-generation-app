@@ -123,3 +123,10 @@ class LocalMusicGenerator:
             output_path
         ])
         return output_path
+    
+    def create_playlist(self, name, track_ids):
+        """Create a new playlist."""
+        c = self.conn.cursor()
+        c.execute('''INSERT INTO playlists (name, tracks) VALUES (?, ?)''',
+                  (name, json.dumps(track_ids)))
+        self.conn.commit()
